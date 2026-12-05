@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de Open MCT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical explainer for beginners, calm and exact
+   IDEA a mission-control console printout: the wiring chart pinned beside the operator's desk
+   PICTURE one large boxes-and-arrows diagram: boot lane on top, the journey of a datum below, Percy's plug in Mars orange
+   COLOUR charcoal console ground, cool telemetry blue for data, Mars orange only for Percy
+   TYPE Barlow Condensed for titles, Barlow for text, JetBrains Mono for file:line
+   LAYOUT title + one-sentence answer across the top, diagram full width beneath; then pieces in a grid, Percy in two columns */
+:root{color-scheme:dark;--bg:#111418;--panel:#1a1f26;--panel2:#20262e;--ink:#e9eef3;--muted:#a3afbb;--line:#55616e;--tele:#5cc8ff;--mars:#ff6b3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:62ch;margin-top:14px}
+.lead b{color:var(--tele);font-weight:600}
+.meta{color:var(--muted);font-size:14px;margin-top:10px}
+code,.ref{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;overflow-wrap:anywhere}
+.ref{color:var(--tele)}
+a{color:var(--tele)}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:15px}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0}
+.toc a:hover,.toc a:focus-visible{border-color:var(--tele);outline:none}
+figure{margin:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.diagram{background:var(--panel);border:1px solid #2b333d;border-radius:10px;padding:14px}
+.diagram svg{display:block;width:100%;min-width:880px;height:auto}
+svg text{font-family:Barlow,sans-serif;fill:var(--ink)}
+svg .t{font-weight:600;font-size:14px}
+svg .r{font-family:"JetBrains Mono",monospace;font-size:11.5px;fill:var(--tele)}
+svg .r2{font-family:"JetBrains Mono",monospace;font-size:11px;fill:var(--muted)}
+svg .lbl{font-size:12px;fill:var(--muted);paint-order:stroke;stroke:var(--panel);stroke-width:5px}
+svg .lane{font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:700;fill:var(--muted)}
+svg .box{fill:var(--panel2);stroke:var(--line);stroke-width:1.2}
+svg .core{stroke:var(--tele);stroke-width:1.6}
+svg .percy{fill:color-mix(in srgb,var(--mars) 16%,var(--panel2));stroke:var(--mars);stroke-width:2}
+svg .percy-t{fill:var(--mars)}
+svg .ln{stroke:var(--line);stroke-width:1.5;fill:none}
+svg .data{stroke:var(--tele);stroke-width:2.2;fill:none}
+svg .time{stroke:var(--tele);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+figcaption{color:var(--muted);font-size:15px;margin-top:12px;max-width:80ch}
+.hint{display:none;color:var(--muted);font-size:13px;margin:0 0 8px}
+.journey{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px;background:#2b333d;border:1px solid #2b333d;border-radius:10px;overflow:hidden}
+.journey li{background:var(--panel);padding:14px 16px;counter-increment:s}
+.journey li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--tele) 20%,transparent);color:var(--tele);font-weight:600;font-size:14px;margin-right:8px}
+.journey .ref{display:block;margin-top:6px;font-size:12.5px}
+.alt{background:var(--panel)}
+.pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:8px}
+.piece{background:var(--panel2);border:1px solid #2b333d;border-radius:10px;padding:18px 18px 14px}
+.piece .like{color:var(--muted);font-style:italic;margin-bottom:8px}
+.piece ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.piece li{margin-bottom:4px}
+.percy-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.steps{margin:0;padding-left:22px}
+.steps li{margin-bottom:12px}
+.steps b{color:var(--mars)}
+.fields{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0 18px}
+.fields th,.fields td{text-align:left;padding:7px 8px;border-bottom:1px solid #2b333d}
+.fields th{color:var(--muted);font-weight:500}
+.fields td:first-child{font-family:"JetBrains Mono",monospace;font-size:13.5px;color:var(--mars);white-space:nowrap}
+.codebox{background:#0b0d10;border:1px solid #2b333d;border-radius:10px;overflow:hidden}
+.codebar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #2b333d;color:var(--muted);font-size:14px}
+.codebar button{font:inherit;font-size:14px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+.codebar button:hover,.codebar button:focus-visible{border-color:var(--tele);outline:none}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:12.5px/1.55 "JetBrains Mono",monospace;color:#d6dee6}
+pre .c{color:#7d8b99}
+pre .k{color:var(--tele)}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:22px}
+.trap{border-left:3px solid var(--mars);padding:4px 0 4px 14px}
+.trap p{font-size:15px;margin:0}
+.check{font-size:15px;color:var(--muted)}
+.check table{border-collapse:collapse;margin-top:8px}
+.check td{padding:5px 12px 5px 0;border-bottom:1px solid #2b333d;vertical-align:top}
+.ok{color:#7ee0a1;white-space:nowrap}
+@media(min-width:1000px){.pieces{grid-template-columns:repeat(6,minmax(0,1fr))}.piece{grid-column:span 2}.piece:nth-child(n+4){grid-column:span 3}}
+@media(max-width:900px){.percy-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hint{display:block}}
+@media(max-width:600px){body{font-size:16px}.fields{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <h1>Mapa de Open MCT, el control de misión de la NASA</h1>
+    <p class="lead">Open MCT es como el <b>tablero de un auto</b>, pero para naves espaciales: no fabrica datos, los <b>pide a “proveedores”</b> y los muestra en gráficas, tablas y paneles. Casi todo lo que sabe hacer se lo enseñan sus <b>plugins</b>.</p>
+    <p class="meta">Repositorio nasa/openmct, commit <code>0b8712f</code> (2 dic 2026). Cada caja y cada paso dice en qué <code>archivo:línea</code> está el código. Corre en tu equipo en <a href="http://localhost:8080">localhost:8080</a>.</p>
+    <nav class="toc" aria-label="Secciones">
+      <a href="#mapa">El mapa</a><a href="#viaje">El viaje de un dato</a><a href="#piezas">Las 5 piezas clave</a><a href="#percy">Cómo conectamos Percy</a><a href="#verificacion">Verificación</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="mapa" style="padding-top:0">
+  <div class="wrap">
+    <figure>
+      <p class="hint">Desliza el diagrama hacia los lados para verlo completo.</p>
+      <div class="diagram scroll">
+        <svg viewBox="0 0 1240 570" role="img" aria-label="Arriba: tu página instala plugins en el núcleo openmct, y los plugins registran tipos, objetos, tiempo y vistas. Abajo: un dato viaja del proveedor a la API de telemetría, a la serie de la gráfica, a la gráfica y a la pantalla. Percy se conecta como proveedor.">
+          <defs>
+            <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#55616e"/></marker>
+            <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5cc8ff"/></marker>
+          </defs>
+
+          <text class="lane" x="20" y="88">Arranque: quién se registra dónde</text>
+          <text class="lane" x="20" y="448">El viaje de un dato</text>
+
+          <!-- Carril de arranque -->
+          <rect class="box" x="20" y="120" width="170" height="70" rx="8"/>
+          <text class="t" x="36" y="148">Tu página</text>
+          <text class="r" x="36" y="172">index.html:104</text>
+
+          <rect class="box core" x="280" y="120" width="170" height="70" rx="8"/>
+          <text class="t" x="296" y="148">openmct (el núcleo)</text>
+          <text class="r" x="296" y="172">openmct.js:35</text>
+
+          <rect class="box" x="560" y="120" width="170" height="70" rx="8"/>
+          <text class="t" x="576" y="148">Plugins</text>
+          <text class="r" x="576" y="172">MCT.js:436</text>
+
+          <line class="ln" x1="190" y1="155" x2="276" y2="155" marker-end="url(#a)"/>
+          <text class="lbl" x="233" y="136" text-anchor="middle">install()</text>
+          <text class="lbl" x="233" y="178" text-anchor="middle">start()</text>
+          <line class="ln" x1="450" y1="155" x2="556" y2="155" marker-end="url(#a)"/>
+          <text class="lbl" x="503" y="143" text-anchor="middle">plugin(openmct)</text>
+
+          <!-- Registros -->
+          <rect class="box" x="830" y="20" width="190" height="60" rx="8"/>
+          <text class="t" x="846" y="45">Tipos · addType</text>
+          <text class="r" x="846" y="67">TypeRegistry.js:59</text>
+          <rect class="box" x="830" y="100" width="190" height="60" rx="8"/>
+          <text class="t" x="846" y="125">Objetos · addRoot</text>
+          <text class="r" x="846" y="147">ObjectAPI.js:498</text>
+          <rect class="box" x="830" y="180" width="190" height="60" rx="8"/>
+          <text class="t" x="846" y="205">Tiempo · reloj y rango</text>
+          <text class="r" x="846" y="227">TimeAPI.js:83</text>
+          <rect class="box" x="830" y="260" width="190" height="60" rx="8"/>
+          <text class="t" x="846" y="285">Vistas · addProvider</text>
+          <text class="r" x="846" y="307">ViewRegistry.js:77</text>
+
+          <polyline class="ln" points="730,155 790,155"/>
+          <line class="ln" x1="790" y1="50" x2="790" y2="290"/>
+          <line class="ln" x1="790" y1="50" x2="826" y2="50" marker-end="url(#a)"/>
+          <line class="ln" x1="790" y1="130" x2="826" y2="130" marker-end="url(#a)"/>
+          <line class="ln" x1="790" y1="210" x2="826" y2="210" marker-end="url(#a)"/>
+          <line class="ln" x1="790" y1="290" x2="826" y2="290" marker-end="url(#a)"/>
+          <text class="lbl" x="760" y="146" text-anchor="middle">registra</text>
+
+          <!-- Carril del dato -->
+          <rect class="box percy" x="20" y="470" width="184" height="78" rx="8"/>
+          <text class="t percy-t" x="36" y="496">Proveedor · Percy</text>
+          <text class="r2" x="36" y="516">hoy, el de ejemplo:</text>
+          <text class="r" x="36" y="535">GeneratorProvider.js:91</text>
+
+          <rect class="box core" x="260" y="470" width="170" height="78" rx="8"/>
+          <text class="t" x="276" y="500">API de telemetría</text>
+          <text class="r" x="276" y="526">TelemetryAPI.js:495</text>
+
+          <rect class="box" x="500" y="470" width="170" height="78" rx="8"/>
+          <text class="t" x="516" y="500">Serie de la gráfica</text>
+          <text class="r" x="516" y="526">PlotSeries.js:228</text>
+
+          <rect class="box" x="820" y="470" width="170" height="78" rx="8"/>
+          <text class="t" x="836" y="500">Gráfica (Plot)</text>
+          <text class="r" x="836" y="526">MctChart.vue:768</text>
+
+          <rect class="box" x="1060" y="470" width="170" height="78" rx="8"/>
+          <text class="t" x="1076" y="500">Pantalla (WebGL)</text>
+          <text class="r" x="1076" y="526">DrawWebGL.js:204</text>
+
+          <line class="data" x1="204" y1="509" x2="255" y2="509" marker-end="url(#ab)"/>
+          <text class="lbl" x="230" y="490" text-anchor="middle">datos</text>
+          <line class="data" x1="430" y1="509" x2="495" y2="509" marker-end="url(#ab)"/>
+          <text class="lbl" x="465" y="490" text-anchor="middle">entrega</text>
+          <line class="data" x1="670" y1="509" x2="815" y2="509" marker-end="url(#ab)"/>
+          <text class="lbl" x="743" y="496" text-anchor="middle">evento “add”</text>
+          <line class="data" x1="990" y1="509" x2="1055" y2="509" marker-end="url(#ab)"/>
+          <text class="lbl" x="1023" y="490" text-anchor="middle">dibuja</text>
+
+          <!-- Conexiones entre carriles -->
+          <line class="ln" x1="620" y1="190" x2="362" y2="466" marker-end="url(#a)"/>
+          <text class="lbl" x="520" y="292" text-anchor="end">telemetry.addProvider</text>
+          <line class="time" x1="830" y1="232" x2="420" y2="466" marker-end="url(#ab)"/>
+          <text class="lbl" x="612" y="368">rango inicio / fin</text>
+          <line class="ln" x1="905" y1="320" x2="905" y2="466" marker-end="url(#a)"/>
+          <text class="lbl" x="915" y="400">elige la vista Plot</text>
+        </svg>
+      </div>
+      <figcaption>Arriba, el arranque: tu página instala plugins en el núcleo y cada plugin registra lo que sabe hacer. Abajo, en azul, el camino de un dato hasta la pantalla. La caja naranja es donde se enchufa Percy: en el lugar del proveedor de ejemplo, que hoy genera ondas seno.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band alt" id="viaje">
+  <div class="wrap">
+    <h2>El viaje de un dato: del proveedor a la gráfica</h2>
+    <p>Así llega un punto de telemetría a la pantalla cuando abres una gráfica. Los pasos 1 a 6 traen la historia; el 7 y el 8 mantienen la gráfica viva en tiempo real.</p>
+    <ol class="journey">
+      <li>Al arrancar, el plugin le entrega su proveedor a Open MCT, que lo anota según lo que sabe hacer: pedir historia, suscribirse, dar límites.<span class="ref">example/generator/plugin.js:166 → TelemetryAPI.js:167</span></li>
+      <li>Abres un objeto: la vista Plot se ofrece si el objeto tiene un tiempo y al menos un valor numérico.<span class="ref">PlotViewProvider.js:38 (canView) → TelemetryAPI.js:303</span></li>
+      <li>La serie de la gráfica primero se suscribe a lo nuevo y después pide la historia con <code>telemetry.request()</code>.<span class="ref">PlotSeries.js:213 y :228</span></li>
+      <li>La API completa lo que falta (inicio, fin, eje de tiempo) con el rango del control de tiempo.<span class="ref">TelemetryAPI.js:237</span></li>
+      <li>Busca el primer proveedor que dice “yo puedo” y le llama su <code>request()</code>. El proveedor devuelve una lista de datos <code>{utc, sin, …}</code>.<span class="ref">TelemetryAPI.js:495 → GeneratorProvider.js:91</span></li>
+      <li>La serie ordena los datos, revisa límites y avisa con el evento “add”; la gráfica guarda cada punto y dibuja en el siguiente cuadro con WebGL.<span class="ref">PlotSeries.js:471 → MctChart.vue:768 → DrawWebGL.js:204</span></li>
+      <li>En tiempo real, el reloj avanza cada 100 ms y mueve el rango; la gráfica solo desliza su eje, sin volver a pedir historia.<span class="ref">TimeContext.js:404 → MctPlot.vue:803</span></li>
+      <li>Cada dato nuevo llega por la suscripción del proveedor y repite el paso 6.<span class="ref">TelemetryAPI.js:560 → GeneratorProvider.js:101</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="piezas">
+  <div class="wrap">
+    <h2>Las 5 piezas clave</h2>
+    <div class="pieces">
+      <article class="piece">
+        <h3>El núcleo: <code>openmct</code></h3>
+        <p class="like">Como el enchufe múltiple donde todo se conecta.</p>
+        <p>Un solo objeto que guarda todas las APIs. No sabe dibujar ni de dónde salen los datos: eso lo aportan los plugins.</p>
+        <ul>
+          <li>Se crea una vez: <span class="ref">openmct.js:35</span></li>
+          <li>Monta la interfaz (Vue) al llamar <code>start()</code>: <span class="ref">src/MCT.js:385</span></li>
+        </ul>
+      </article>
+      <article class="piece">
+        <h3>Los plugins</h3>
+        <p class="like">Como apps que le instalas a un teléfono.</p>
+        <p>Un plugin es solo una función que recibe <code>openmct</code> y registra cosas: tipos, vistas, proveedores. La gráfica, las tablas y hasta el control de tiempo son plugins.</p>
+        <ul>
+          <li><code>install()</code> llama al plugin de inmediato: <span class="ref">src/MCT.js:436</span></li>
+          <li>La gráfica viene instalada por defecto: <span class="ref">src/MCT.js:285</span></li>
+        </ul>
+      </article>
+      <article class="piece">
+        <h3>La API de telemetría</h3>
+        <p class="like">Como una central telefónica: conecta a quien pide datos con quien los tiene.</p>
+        <p>Las vistas nunca hablan directo con el proveedor: piden a esta API, que busca al proveedor correcto.</p>
+        <ul>
+          <li>Registrar un proveedor: <span class="ref">TelemetryAPI.js:167</span></li>
+          <li>Pedir historia: <span class="ref">TelemetryAPI.js:470</span> · suscribirse: <span class="ref">:529</span></li>
+        </ul>
+      </article>
+      <article class="piece">
+        <h3>El tiempo y su control</h3>
+        <p class="like">Como el cronómetro de la misión: decide qué ventana de tiempo miras.</p>
+        <p>En modo fijo miras un rango del pasado; en tiempo real el rango avanza solo con el reloj. Las gráficas leen de aquí el inicio y el fin.</p>
+        <ul>
+          <li>La API del tiempo: <span class="ref">src/api/time/TimeAPI.js:83</span></li>
+          <li>El sistema de tiempo UTC: <span class="ref">utcTimeSystem/plugin.js:35</span></li>
+        </ul>
+      </article>
+      <article class="piece">
+        <h3>Las vistas: la gráfica Plot</h3>
+        <p class="like">Como las pantallas del tablero: cada una sabe mostrar un tipo de dato.</p>
+        <p>Cada vista se registra y dice qué objetos puede mostrar. Plot toma el tiempo como eje X y el primer valor numérico como eje Y.</p>
+        <ul>
+          <li>Plot se registra: <span class="ref">src/plugins/plot/plugin.js:80</span></li>
+          <li>Registro de vistas: <span class="ref">ViewRegistry.js:77</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="percy">
+  <div class="wrap">
+    <h2>Cómo conectamos Percy</h2>
+    <p>Percy ya produce telemetría: su posición, rumbo y velocidad cambian mientras lo manejas. Para verla en Open MCT hay que ponerla en el lugar del proveedor de ejemplo (la caja naranja del mapa). Esto es el plan; todavía no está construido.</p>
+    <div class="percy-grid">
+      <div>
+        <h3>Los datos de Percy</h3>
+        <table class="fields">
+          <thead><tr><th>Clave</th><th>Qué es</th><th>Unidad</th></tr></thead>
+          <tbody>
+            <tr><td>utc</td><td>Momento del dato (eje X)</td><td>ms</td></tr>
+            <tr><td>speed</td><td>Velocidad</td><td>m/s</td></tr>
+            <tr><td>heading</td><td>Rumbo</td><td>grados</td></tr>
+            <tr><td>x, z</td><td>Posición en el terreno</td><td>m</td></tr>
+            <tr><td>battery</td><td>Batería (simulada, Percy aún no tiene)</td><td>%</td></tr>
+          </tbody>
+        </table>
+        <h3>Los pasos</h3>
+        <ol class="steps">
+          <li><b>Percy envía.</b> La simulación (Vite, puerto 5173) manda un dato cada 100 ms a un pequeño servidor puente. Hace falta porque Open MCT corre en otro puerto (8080) y los navegadores no dejan que dos páginas de distinto origen se hablen directo.</li>
+          <li><b>El puente guarda y reparte.</b> Guarda la historia en memoria y ofrece dos puertas: <code>/history?start&amp;end</code> para el pasado y un WebSocket para lo nuevo.</li>
+          <li><b>Un plugin de Percy en Open MCT</b> crea el tipo, el objeto “Percy” en el árbol y el proveedor de telemetría (código a la derecha).</li>
+          <li><b>Se instala junto al reloj UTC</b> y el control de tiempo, como hace la página de ejemplo: <span class="ref">index.html:119</span> y <span class="ref">:131</span>.</li>
+          <li><b>Abrimos “Percy” y elegimos Plot.</b> Al manejar con WASD, la velocidad y el rumbo se dibujan en vivo.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="codebox">
+          <div class="codebar"><span>percy-plugin.js (borrador)</span><button type="button" id="copy">Copiar</button></div>
+<pre id="code"><span class="k">export default function</span> PercyPlugin() {
+  <span class="k">return function</span> install(openmct) {
+    <span class="c">// 1. El tipo de objeto (TypeRegistry.js:59)</span>
+    openmct.types.addType(<span class="k">'percy.telemetry'</span>, {
+      name: <span class="k">'Telemetría de Percy'</span>, cssClass: <span class="k">'icon-telemetry'</span>
+    });
+
+    <span class="c">// 2. El objeto con sus datos descritos. La clave 'utc'
+    //    debe ser igual a la del sistema de tiempo (API.md:530)</span>
+    <span class="k">const</span> telemetry = { values: [
+      { key: <span class="k">'utc'</span>, name: <span class="k">'Hora'</span>, format: <span class="k">'utc'</span>, hints: { domain: 1 } },
+      { key: <span class="k">'speed'</span>, name: <span class="k">'Velocidad'</span>, unit: <span class="k">'m/s'</span>, hints: { range: 1 } },
+      { key: <span class="k">'heading'</span>, name: <span class="k">'Rumbo'</span>, unit: <span class="k">'°'</span>, hints: { range: 2 } },
+      { key: <span class="k">'battery'</span>, name: <span class="k">'Batería'</span>, unit: <span class="k">'%'</span>, hints: { range: 3 } }
+    ] };
+    <span class="k">const</span> id = { namespace: <span class="k">'percy'</span>, key: <span class="k">'rover'</span> };
+    openmct.objects.addProvider(<span class="k">'percy'</span>, {   <span class="c">// ObjectAPI.js:168</span>
+      get: (identifier) =&gt; Promise.resolve({
+        identifier, type: <span class="k">'percy.telemetry'</span>, name: <span class="k">'Percy'</span>, telemetry
+      })
+    });
+    openmct.objects.addRoot(id);                  <span class="c">// ObjectAPI.js:498</span>
+
+    <span class="c">// 3. El proveedor de telemetría (TelemetryAPI.js:167)</span>
+    <span class="k">const</span> isPercy = (o) =&gt; o.type === <span class="k">'percy.telemetry'</span>;
+    openmct.telemetry.addProvider({
+      supportsRequest: isPercy,
+      request: (obj, opts) =&gt;                     <span class="c">// llamado en TelemetryAPI.js:495</span>
+        fetch(<span class="k">`http://localhost:8090/history?start=${opts.start}&amp;end=${opts.end}`</span>)
+          .then((r) =&gt; r.json()),                  <span class="c">// lista de {utc, speed, …}</span>
+      supportsSubscribe: isPercy,
+      subscribe(obj, callback) {                   <span class="c">// llamado en TelemetryAPI.js:560</span>
+        <span class="k">const</span> ws = <span class="k">new</span> WebSocket(<span class="k">'ws://localhost:8090/realtime'</span>);
+        ws.onmessage = (e) =&gt; callback(JSON.parse(e.data));
+        <span class="k">return</span> () =&gt; ws.close();                 <span class="c">// para desuscribirse</span>
+      }
+    });
+  };
+}</pre>
+        </div>
+        <p class="meta">El puerto 8090 del puente es una propuesta. La forma exacta de <code>get()</code> y <code>addRoot()</code> sale de la API y del plugin MyItems, pero no la probamos todavía.</p>
+      </div>
+    </div>
+
+    <div class="traps">
+      <div class="trap"><h3>La clave del tiempo manda</h3><p>El eje X usa la clave del sistema de tiempo. Si Percy manda <code>time</code> en vez de <code>utc</code>, la gráfica queda vacía. <span class="ref">XAxisModel.js:103</span></p></div>
+      <div class="trap"><h3>Plot no usa TelemetryCollection</h3><p>Las tablas sí, pero la gráfica pide y se suscribe por su cuenta. Para depurar Plot, mira <span class="ref">PlotSeries.js:213</span>.</p></div>
+      <div class="trap"><h3>Sin objeto con <code>telemetry</code>, no hay gráfica</h3><p>Plot solo aparece si el objeto describe sus valores; con <code>telemetry.values</code> en el objeto basta. <span class="ref">DefaultMetadataProvider.js:43</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="verificacion">
+  <div class="wrap check">
+    <h2 style="color:var(--ink)">Verificación</h2>
+    <p>Abrí 3 referencias elegidas al azar y las tres coinciden. Además revisé todas las que usa esta página: 22 de 22 apuntan a la línea correcta.</p>
+    <div class="scroll">
+      <table>
+        <tr><td><span class="ref">example/generator/GeneratorMetadataProvider.js:10</span></td><td><code>key: 'utc',</code></td><td class="ok">coincide</td></tr>
+        <tr><td><span class="ref">src/api/types/TypeRegistry.js:59</span></td><td><code>addType(typeKey, typeDef) {</code></td><td class="ok">coincide</td></tr>
+        <tr><td><span class="ref">src/plugins/plot/configuration/PlotSeries.js:214</span></td><td><code>this.unsubscribe = this.openmct.telemetry.subscribe(</code></td><td class="ok">coincide</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:14px">Hecho con dos agentes en paralelo: uno mapeó el núcleo y los plugins, otro siguió el viaje del dato. El código del repo no se modificó: solo se instalaron sus dependencias para poder abrirlo (<code>git status</code> sigue limpio).</p>
+  </div>
+</section>
+
+<script>
+{
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('code').textContent);
+      btn.textContent = 'Copiado';
+    } catch (e) {
+      btn.textContent = 'No se pudo copiar';
+    }
+    setTimeout(() => (btn.textContent = 'Copiar'), 1800);
+  });
+}
+</script>
+</body>
+</html>

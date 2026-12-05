@@ -1,0 +1,212 @@
+{
+ "source": "https://mars.nasa.gov/rss/api/?feed=raw_images&category=mars2020&feedtype=json&ver=1.2",
+ "chosen": "2026-12-05",
+ "cameras": {
+  "Mastcam_Z_cams": [
+   {
+    "file": "/photos/ZL0_2024_0846622560_144EBY_N0930000ZCAM10058_1100LMJ.jpg",
+    "imageid": "ZL0_2024_0846622560_144EBY_N0930000ZCAM10058_1100LMJ",
+    "instrument": "MCZ_LEFT",
+    "sol": 2024,
+    "date_taken_utc": "2026-10-30T09:21:36.573",
+    "description": "Una roca grande y porosa en el suelo de Jezero",
+    "credit": "NASA/JPL-Caltech/ASU",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02024/ids/edr/browse/zcam/ZL0_2024_0846622560_144EBY_N0930000ZCAM10058_1100LMJ02_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL0_2024_0846622560_144EBY_N0930000ZCAM10058_1100LMJ"
+   },
+   {
+    "file": "/photos/ZR0_2024_0846622537_145EBY_N0930000ZCAM10058_1100LMJ.jpg",
+    "imageid": "ZR0_2024_0846622537_145EBY_N0930000ZCAM10058_1100LMJ",
+    "instrument": "MCZ_RIGHT",
+    "sol": 2024,
+    "date_taken_utc": "2026-10-30T09:21:14.581",
+    "description": "Dos rocas apiladas, con vetas claras",
+    "credit": "NASA/JPL-Caltech/ASU",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02024/ids/edr/browse/zcam/ZR0_2024_0846622537_145EBY_N0930000ZCAM10058_1100LMJ01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZR0_2024_0846622537_145EBY_N0930000ZCAM10058_1100LMJ"
+   },
+   {
+    "file": "/photos/ZL0_2024_0846622454_145EBY_N0930000ZCAM10058_1100LMJ.jpg",
+    "imageid": "ZL0_2024_0846622454_145EBY_N0930000ZCAM10058_1100LMJ",
+    "instrument": "MCZ_LEFT",
+    "sol": 2024,
+    "date_taken_utc": "2026-10-30T09:19:42.584",
+    "description": "Una roca en punta sobre la arena",
+    "credit": "NASA/JPL-Caltech/ASU",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02024/ids/edr/browse/zcam/ZL0_2024_0846622454_145EBY_N0930000ZCAM10058_1100LMJ02_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL0_2024_0846622454_145EBY_N0930000ZCAM10058_1100LMJ"
+   },
+   {
+    "file": "/photos/ZL0_2031_0847238184_973EBY_N0930000ZCAM04502_1100LMJ.jpg",
+    "imageid": "ZL0_2031_0847238184_973EBY_N0930000ZCAM04502_1100LMJ",
+    "instrument": "MCZ_LEFT",
+    "sol": 2031,
+    "date_taken_utc": "2026-11-06T12:21:50.479",
+    "description": "La superficie de una roca, vista de cerca",
+    "credit": "NASA/JPL-Caltech/ASU",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02031/ids/edr/browse/zcam/ZL0_2031_0847238184_973EBY_N0930000ZCAM04502_1100LMJ01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL0_2031_0847238184_973EBY_N0930000ZCAM04502_1100LMJ"
+   },
+   {
+    "file": "/photos/ZR0_2024_0846622470_145EBY_N0930000ZCAM10058_1100LMJ.jpg",
+    "imageid": "ZR0_2024_0846622470_145EBY_N0930000ZCAM10058_1100LMJ",
+    "instrument": "MCZ_RIGHT",
+    "sol": 2024,
+    "date_taken_utc": "2026-10-30T09:19:57.578",
+    "description": "Rocas partidas, con caras brillantes",
+    "credit": "NASA/JPL-Caltech/ASU",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02024/ids/edr/browse/zcam/ZR0_2024_0846622470_145EBY_N0930000ZCAM10058_1100LMJ01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZR0_2024_0846622470_145EBY_N0930000ZCAM10058_1100LMJ"
+   }
+  ],
+  "NavCams": [
+   {
+    "file": "/photos/NLF_2057_0849550833_800ECM_N0930000NCAM00347_01_195J.jpg",
+    "imageid": "NLF_2057_0849550833_800ECM_N0930000NCAM00347_01_195J",
+    "instrument": "NAVCAM_LEFT",
+    "sol": 2057,
+    "date_taken_utc": "2026-12-03T06:46:13.801",
+    "description": "El brazo robótico de Percy, estirado sobre el suelo",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/ncam/NLF_2057_0849550833_800ECM_N0930000NCAM00347_01_195J01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/NLF_2057_0849550833_800ECM_N0930000NCAM00347_01_195J"
+   },
+   {
+    "file": "/photos/NRF_2057_0849551359_488ECM_N0930000NCAM00709_01_090J.jpg",
+    "imageid": "NRF_2057_0849551359_488ECM_N0930000NCAM00709_01_090J",
+    "instrument": "NAVCAM_RIGHT",
+    "sol": 2057,
+    "date_taken_utc": "2026-12-03T06:54:59.499",
+    "description": "Rocas sueltas junto al rover",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/ncam/NRF_2057_0849551359_488ECM_N0930000NCAM00709_01_090J01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/NRF_2057_0849551359_488ECM_N0930000NCAM00709_01_090J"
+   },
+   {
+    "file": "/photos/NRF_2057_0849550833_800ECM_N0930000NCAM00347_07_195J.jpg",
+    "imageid": "NRF_2057_0849550833_800ECM_N0930000NCAM00347_07_195J",
+    "instrument": "NAVCAM_RIGHT",
+    "sol": 2057,
+    "date_taken_utc": "2026-12-03T06:46:13.964",
+    "description": "El frente de Percy y la sombra de su brazo",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/ncam/NRF_2057_0849550833_800ECM_N0930000NCAM00347_07_195J01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/NRF_2057_0849550833_800ECM_N0930000NCAM00347_07_195J"
+   },
+   {
+    "file": "/photos/NRF_2023_0846549056_005ECM_N0930000NCAM00709_01_095J.jpg",
+    "imageid": "NRF_2023_0846549056_005ECM_N0930000NCAM00709_01_095J",
+    "instrument": "NAVCAM_RIGHT",
+    "sol": 2023,
+    "date_taken_utc": "2026-10-29T12:56:14.369",
+    "description": "Una roca grande sobre suelo oscuro",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02023/ids/edr/browse/ncam/NRF_2023_0846549056_005ECM_N0930000NCAM00709_01_095J01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/NRF_2023_0846549056_005ECM_N0930000NCAM00709_01_095J"
+   },
+   {
+    "file": "/photos/NLF_2057_0849551359_488ECM_N0930000NCAM00709_08_090J.jpg",
+    "imageid": "NLF_2057_0849551359_488ECM_N0930000NCAM00709_08_090J",
+    "instrument": "NAVCAM_LEFT",
+    "sol": 2057,
+    "date_taken_utc": "2026-12-03T06:54:59.386",
+    "description": "Herramientas del rover frente a las rocas",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/ncam/NLF_2057_0849551359_488ECM_N0930000NCAM00709_08_090J01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/NLF_2057_0849551359_488ECM_N0930000NCAM00709_08_090J"
+   }
+  ],
+  "hazcams_front": [
+   {
+    "file": "/photos/FLF_2057_0849552492_692ECM_N0930000FHAZ00206_01_295J.jpg",
+    "imageid": "FLF_2057_0849552492_692ECM_N0930000FHAZ00206_01_295J",
+    "instrument": "FRONT_HAZCAM_LEFT_A",
+    "sol": 2057,
+    "date_taken_utc": "2026-12-03T07:13:52.998",
+    "description": "La torreta del brazo sobre el suelo, con el horizonte detrás",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/fcam/FLF_2057_0849552492_692ECM_N0930000FHAZ00206_01_295J01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/FLF_2057_0849552492_692ECM_N0930000FHAZ00206_01_295J"
+   },
+   {
+    "file": "/photos/FRF_2023_0846549166_489ECM_N0930000FHAZ02008_03_095J.jpg",
+    "imageid": "FRF_2023_0846549166_489ECM_N0930000FHAZ02008_03_095J",
+    "instrument": "FRONT_HAZCAM_RIGHT_A",
+    "sol": 2023,
+    "date_taken_utc": "2026-10-29T12:58:04.075",
+    "description": "La sombra de Percy sobre Marte",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02023/ids/edr/browse/fcam/FRF_2023_0846549166_489ECM_N0930000FHAZ02008_03_095J01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/FRF_2023_0846549166_489ECM_N0930000FHAZ02008_03_095J"
+   },
+   {
+    "file": "/photos/FRF_2057_0849551464_020ECM_N0930000FHAZ02008_04_090J.jpg",
+    "imageid": "FRF_2057_0849551464_020ECM_N0930000FHAZ02008_04_090J",
+    "instrument": "FRONT_HAZCAM_RIGHT_A",
+    "sol": 2057,
+    "date_taken_utc": "2026-12-03T06:56:44.097",
+    "description": "Una colina en el horizonte",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/fcam/FRF_2057_0849551464_020ECM_N0930000FHAZ02008_04_090J01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/FRF_2057_0849551464_020ECM_N0930000FHAZ02008_04_090J"
+   },
+   {
+    "file": "/photos/FRF_2057_0849551464_020ECM_N0930000FHAZ02008_01_090J.jpg",
+    "imageid": "FRF_2057_0849551464_020ECM_N0930000FHAZ02008_01_090J",
+    "instrument": "FRONT_HAZCAM_RIGHT_A",
+    "sol": 2057,
+    "date_taken_utc": "2026-12-03T06:56:44.097",
+    "description": "Rocas frente al rover",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/fcam/FRF_2057_0849551464_020ECM_N0930000FHAZ02008_01_090J01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/FRF_2057_0849551464_020ECM_N0930000FHAZ02008_01_090J"
+   },
+   {
+    "file": "/photos/FRF_2023_0846549745_302ECM_N0930000FHAZ00206_01_295J.jpg",
+    "imageid": "FRF_2023_0846549745_302ECM_N0930000FHAZ00206_01_295J",
+    "instrument": "FRONT_HAZCAM_RIGHT_A",
+    "sol": 2023,
+    "date_taken_utc": "2026-10-29T13:07:43.139",
+    "description": "La sombra de Percy y su brazo, junto a una rueda",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02023/ids/edr/browse/fcam/FRF_2023_0846549745_302ECM_N0930000FHAZ00206_01_295J01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/FRF_2023_0846549745_302ECM_N0930000FHAZ00206_01_295J"
+   }
+  ],
+  "WATSON": [
+   {
+    "file": "/photos/SIF_2057_0849552177_312EBY_N0930000SRLC00635_0000LMJ.jpg",
+    "imageid": "SIF_2057_0849552177_312EBY_N0930000SRLC00635_0000LMJ",
+    "instrument": "SHERLOC_WATSON",
+    "sol": 2057,
+    "date_taken_utc": "2026-12-03T07:08:43.860",
+    "description": "Una roca llena de huecos, como vista con lupa",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/shrlc/SIF_2057_0849552177_312EBY_N0930000SRLC00635_0000LMJ01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/SIF_2057_0849552177_312EBY_N0930000SRLC00635_0000LMJ"
+   },
+   {
+    "file": "/photos/SIF_2057_0849551970_140EBY_N0930000SRLC02531_0000LMJ.jpg",
+    "imageid": "SIF_2057_0849551970_140EBY_N0930000SRLC02531_0000LMJ",
+    "instrument": "SHERLOC_WATSON",
+    "sol": 2057,
+    "date_taken_utc": "2026-12-03T07:05:15.868",
+    "description": "El borde de una roca con una mancha de sol",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02057/ids/edr/browse/shrlc/SIF_2057_0849551970_140EBY_N0930000SRLC02531_0000LMJ01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/SIF_2057_0849551970_140EBY_N0930000SRLC02531_0000LMJ"
+   },
+   {
+    "file": "/photos/SIF_2023_0846549859_031EBY_N0930000SRLC00630_0000LMJ.jpg",
+    "imageid": "SIF_2023_0846549859_031EBY_N0930000SRLC00630_0000LMJ",
+    "instrument": "SHERLOC_WATSON",
+    "sol": 2023,
+    "date_taken_utc": "2026-10-29T13:09:58.992",
+    "description": "La textura de una roca a pocos centímetros",
+    "credit": "NASA/JPL-Caltech",
+    "nasa_url": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/02023/ids/edr/browse/shrlc/SIF_2023_0846549859_031EBY_N0930000SRLC00630_0000LMJ01_1200.jpg",
+    "page": "https://mars.nasa.gov/mars2020/multimedia/raw-images/SIF_2023_0846549859_031EBY_N0930000SRLC00630_0000LMJ"
+   }
+  ]
+ }
+}

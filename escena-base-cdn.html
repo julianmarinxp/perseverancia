@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perseverance: simulación en Marte</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a0d08; font-family: system-ui, sans-serif; }
+  #info { position: fixed; top: 12px; left: 16px; color: #ffd9c2; text-shadow: 0 1px 4px #000; pointer-events: none; }
+  #info h1 { margin: 0; font-size: 20px; }
+  #info p { margin: 4px 0 0; font-size: 13px; opacity: .85; }
+</style>
+</head>
+<body>
+<div id="info">
+  <h1>🔴 Perseverance · Cráter Jezero, Marte</h1>
+  <p>Arrastra para rotar · rueda para acercar</p>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ---------- Escena, cielo y niebla ----------
+const scene = new THREE.Scene();
+const skyColor = new THREE.Color(0xd9936a);
+scene.background = skyColor;
+scene.fog = new THREE.Fog(skyColor, 60, 260);
+
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 1000);
+camera.position.set(12, 8, 16);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1, 0);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI / 2 - 0.05; // no bajar del suelo
+
+// ---------- Luces ----------
+scene.add(new THREE.HemisphereLight(0xffc9a8, 0x5a2d1a, 0.7));
+
+const sun = new THREE.DirectionalLight(0xfff0e0, 2.2);
+sun.position.set(40, 50, 25);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 150 });
+scene.add(sun);
+
+// ---------- Terreno marciano ----------
+// Altura del terreno: suma de ondas, suave cerca del centro (zona plana para el rover)
+export function terrainHeight(x, z) {
+  const d = Math.hypot(x, z);
+  const flat = THREE.MathUtils.smoothstep(d, 8, 40); // 0 en el centro, 1 lejos
+  const h = Math.sin(x * 0.07) * Math.cos(z * 0.06) * 4
+          + Math.sin(x * 0.19 + z * 0.13) * 1.2
+          + Math.cos(z * 0.31 - x * 0.17) * 0.5;
+  return h * flat;
+}
+window.terrainHeight = terrainHeight;
+
+const size = 400, seg = 200;
+const geo = new THREE.PlaneGeometry(size, size, seg, seg);
+geo.rotateX(-Math.PI / 2);
+const pos = geo.attributes.position;
+const colors = [];
+const sand = new THREE.Color(0xb5532b), dark = new THREE.Color(0x7a3418);
+for (let i = 0; i < pos.count; i++) {
+  const x = pos.getX(i), z = pos.getZ(i);
+  const y = terrainHeight(x, z);
+  pos.setY(i, y);
+  const c = sand.clone().lerp(dark, THREE.MathUtils.clamp((y + 3) / 8, 0, 1) * 0.6 + Math.random() * 0.12);
+  colors.push(c.r, c.g, c.b);
+}
+geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+geo.computeVertexNormals();
+
+const ground = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true }));
+ground.receiveShadow = true;
+scene.add(ground);
+
+// ---------- Marcador temporal (se reemplaza por el rover en la siguiente etapa) ----------
+const placeholder = new THREE.Mesh(
+  new THREE.BoxGeometry(3, 1, 2),
+  new THREE.MeshStandardMaterial({ color: 0xdddddd })
+);
+placeholder.position.set(0, 1.2, 0);
+placeholder.castShadow = true;
+scene.add(placeholder);
+
+// ---------- Bucle ----------
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
